@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>数字人 Web</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="title">数字人 Web</div>
+        <div class="row">
+          <div class="subtitle">用户：{{ username }}</div>
+          <button id="btn-logout" class="secondary" type="button">退出</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1) 上传视频，创建数字人形象</h2>
+        <form id="form-avatar" class="row">
+          <input type="file" name="video" accept="video/*" required />
+          <input type="text" name="title" placeholder="名称（可选）" />
+          <button type="submit">上传并创建</button>
+        </form>
+        <div class="status" id="avatar-status"></div>
+      </section>
+
+      <section class="card">
+        <h2>2) 上传语音，克隆声音</h2>
+        <form id="form-voice" class="row">
+          <input type="file" name="audio" accept="audio/*" required />
+          <input type="text" name="title" placeholder="名称（可选）" />
+          <button type="submit">上传并克隆</button>
+        </form>
+        <div class="status" id="voice-status"></div>
+      </section>
+
+      <section class="card">
+        <h2>3) 粘贴视频 URL，提取文本并编辑</h2>
+        <div class="row">
+          <input id="video-url" type="url" placeholder="https://..." />
+          <button id="btn-transcript">提取文本</button>
+        </div>
+        <textarea id="text-editor" rows="10" placeholder="提取的文本会显示在这里，支持编辑"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4) 润色（qwen3.6-plus）</h2>
+        <div class="row">
+          <button id="btn-polish">润色</button>
+          <button id="btn-use-polished" class="secondary">使用润色结果</button>
+        </div>
+        <textarea id="polished-editor" rows="8" placeholder="润色结果会显示在这里"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>5) 文本驱动数字人创作</h2>
+        <div class="row">
+          <input id="video-title" type="text" placeholder="作品名称（可选）" />
+          <button id="btn-create-video">开始创作</button>
+        </div>
+        <div class="status" id="video-status"></div>
+      </section>
+
+      <section class="card">
+        <h2>6) 下载/浏览</h2>
+        <div class="row">
+          <a id="download-link" href="/download/video" class="button" target="_blank" rel="noreferrer">下载视频</a>
+        </div>
+        <div class="status" id="video-history"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
